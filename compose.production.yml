@@ -1,0 +1,36 @@
+name: portfolio
+
+services:
+  api:
+    image: ${IMAGE_PREFIX}-api:${IMAGE_TAG}
+    restart: unless-stopped
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: "Data Source=/data/Database.db"
+
+    volumes:
+      - database_data:/data
+
+  frontend:
+    image: ${IMAGE_PREFIX}-frontend:${IMAGE_TAG}
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8080:80"
+
+    depends_on:
+      - api
+
+    networks:
+      default:
+        ipv4_address: 172.30.50.10
+
+volumes:
+  database_data:
+  
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.50.0/24

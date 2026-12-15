@@ -5,6 +5,8 @@ using backend.services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.HttpOverrides;
+using System.Net;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -82,8 +84,16 @@ builder.Services.AddAntiforgery(options =>
         : CookieSecurePolicy.Always;
 });
 
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedProto;
+
+    options.KnownProxies.Add(IPAddress.Parse("172.30.50.10"));
+});
 
 var app = builder.Build();
+
+app.UseForwardedHeaders();
 
 if (args.Contains("--seed-users") &&
     !app.Environment.IsDevelopment())
