@@ -4,6 +4,7 @@ using backend.security;
 using backend.services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Antiforgery;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -70,6 +71,18 @@ builder.Services.AddAuthorization(options =>
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "X-CSRF-TOKEN";
+
+    options.Cookie.HttpOnly = true;
+
+    options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+        ? CookieSecurePolicy.SameAsRequest
+        : CookieSecurePolicy.Always;
+});
+
+
 var app = builder.Build();
 
 if (args.Contains("--seed-users") &&
@@ -106,6 +119,39 @@ if (app.Environment.IsDevelopment())
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.Use(async (context, next) =>
+{
+    var method = context.Request.Method;
+
+    if (method is "POST" or "PUT" or "PATCH" or "DELETE")
+    {
+        var antiforgery = context.RequestServices
+            .GetRequiredService<IAntiforgery>();
+
+        if (!await antiforgery.IsRequestValidAsync(context))
+        {
+            await Results.BadRequest("Ongeldig CSRF-token.")
+                .ExecuteAsync(context);
+
+            return;
+        }
+    }
+
+    await next(context);
+});
+
+app.MapGet("/Auth/csrf", (
+    HttpContext context,
+    IAntiforgery antiforgery) =>
+{
+    var tokens = antiforgery.GetAndStoreTokens(context);
+
+    return Results.Ok(new
+    {
+        token = tokens.RequestToken
+    });
+}).AllowAnonymous();
 
 app.MapAuthEndpoints();
 app.MapProjectEndpoints();

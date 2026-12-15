@@ -6,10 +6,21 @@ export class ApiError extends Error {
   }
 }
 
-async function request(
-  path,
-  { method = "GET", body, signal } = {},
-) {
+async function request(path, { method = "GET", body, signal } = {}) {
+  const headers = {
+    Accept: "application/json",
+  };
+
+  if (body !== undefined) {
+    headers["Content-Type"] = "application/json";
+  }
+
+  if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+    const { token } = await request("/Auth/csrf", { signal });
+
+    headers["X-CSRF-TOKEN"] = token;
+  }
+
   let response;
 
   try {
@@ -18,15 +29,7 @@ async function request(
       signal,
       credentials: "include",
       cache: "no-store",
-
-      headers:
-        body === undefined
-          ? { Accept: "application/json" }
-          : {
-              Accept: "application/json",
-              "Content-Type": "application/json",
-            },
-
+      headers,
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch (error) {
