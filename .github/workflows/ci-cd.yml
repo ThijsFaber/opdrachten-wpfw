@@ -65,3 +65,50 @@ jobs:
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}-frontend:$GITHUB_SHA"
           docker build -f frontend-react/Dockerfile -t "$IMAGE" .
           docker push "$IMAGE"
+
+  deploy:
+    needs: publish
+    if: github.ref_name == vars.DEPLOY_BRANCH
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy to Azure VM
+        run: |
+          COMPOSE_B64=$(base64 -w0 compose.production.yml)
+
+          RESULT=$(az vm run-command invoke \
+            --resource-group portfolio-rg \
+            --name portfolio-vm \
+            --command-id RunShellScript \
+            --scripts "
+              set -e
+              cd /home/azureuser/portfolio
+
+              echo '$COMPOSE_B64' | base64 -d > compose.production.yml
+
+              printf '%s\n' \
+                'IMAGE_PREFIX=ghcr.io/${GITHUB_REPOSITORY,,}' \
+                'IMAGE_TAG=$GITHUB_SHA' > .env
+
+              docker compose -f compose.production.yml pull
+              docker compose -f compose.production.yml up -d --no-build
+
+              echo DEPLOYMENT_OK
+            " --query 'value[].message' -o tsv)
+
+          echo "$RESULT"
+          grep -Fxq 'DEPLOYMENT_OK' <<< "$RESULT"
