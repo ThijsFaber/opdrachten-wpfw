@@ -81,6 +81,11 @@ if (args.Contains("--seed-users") &&
 
 await using (var scope = app.Services.CreateAsyncScope())
 {
+    var db = scope.ServiceProvider
+    .GetRequiredService<ApplicationDbContext>();
+
+    await db.Database.MigrateAsync();
+
     await IdentitySeeder.SeedRolesAsync(scope.ServiceProvider);
 
     if (args.Contains("--seed-users"))

@@ -1,0 +1,28 @@
+name: portfolio
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Data Source=/data/Database.db"
+
+    volumes:
+      - database_data:/data
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend-react/Dockerfile
+
+    ports:
+      - "127.0.0.1:8080:80"
+
+    depends_on:
+      - api
+
+volumes:
+  database_data:
