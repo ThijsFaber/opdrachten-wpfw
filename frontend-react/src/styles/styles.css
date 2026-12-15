@@ -1,0 +1,351 @@
+/* Original theme comes from css/style.css.
+   These additions style the new React components. */
+
+:root {
+  color-scheme: light;
+
+  --color-border: #767676;
+  --color-error: #b00020;
+  --color-success: #1b6e2d;
+}
+
+/* Application layout */
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+#main {
+  flex: 1;
+  min-width: 0;
+  padding-block: var(--gap-lg);
+}
+
+#main h1 {
+  margin-top: 0;
+}
+
+/* Header inherits your original blue background and padding. */
+
+.site-header {
+  flex-wrap: wrap;
+}
+
+.site-header .brand {
+  color: var(--text-color);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-sm);
+}
+
+/* Make the new navigation links and native buttons
+   match your existing .button class. */
+
+.site-header nav a,
+button {
+  display: inline-block;
+  padding: var(--button-padding);
+
+  background: var(--button-bg);
+  color: var(--button-text-color);
+
+  border: 1px solid var(--button-bg);
+  border-radius: var(--button-radius);
+
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.site-header nav a:hover,
+button:hover {
+  background: var(--button-bg-hover);
+  border-color: var(--button-bg-hover);
+}
+
+.site-header nav a.active {
+  background: var(--button-bg-hover);
+  border-color: var(--button-bg-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+button.danger {
+  background: var(--color-error);
+  border-color: var(--color-error);
+}
+
+button.danger:hover {
+  background: #850019;
+  border-color: #850019;
+}
+
+.account {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-sm) var(--gap-lg);
+}
+
+.account p {
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.site-header > .notice,
+.site-header > [role="status"] {
+  flex-basis: 100%;
+}
+
+/* Overview cards:
+   .card already supplies your original white surface,
+   rounded corners, and shadow. */
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap-lg);
+
+  margin-top: var(--gap-lg);
+  padding: 0;
+  list-style: none;
+}
+
+.cards > .card {
+  min-width: 0;
+  padding: var(--gap-lg);
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.card h2 a {
+  color: var(--button-bg);
+}
+
+.card h2 a:hover {
+  color: var(--button-bg-hover);
+}
+
+/* Detail information */
+
+dl > div {
+  margin-block: 1rem;
+}
+
+dt {
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+dd {
+  margin-left: 0;
+  overflow-wrap: anywhere;
+}
+
+.prose {
+  white-space: pre-wrap;
+  line-height: var(--p-line-height);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--gap-sm);
+
+  margin-block: var(--gap-lg);
+}
+
+/* Login, registration, and content editing.
+   These use the same variables as your original contact form. */
+
+#main form {
+  width: 100%;
+  max-width: 36rem;
+  margin-block: var(--gap-lg);
+}
+
+#main fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: var(--gap-lg);
+
+  background: var(--color-surface);
+  color: var(--text-color);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+}
+
+#main legend {
+  padding-inline: var(--gap-sm);
+  font-weight: 700;
+}
+
+.field {
+  margin-bottom: 1.25rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: var(--gap-sm);
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+
+  font: inherit;
+  color: var(--text-color);
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--button-radius);
+}
+
+.field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--button-bg);
+  outline-offset: 2px;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--color-error);
+  border-width: 2px;
+}
+
+.field .hint {
+  margin: 0 0 var(--gap-sm);
+  font-size: 0.9rem;
+}
+
+.field .field-error {
+  margin: var(--gap-sm) 0 0;
+  color: var(--color-error);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* API errors and confirmation messages */
+
+.notice {
+  margin-block: 1rem;
+  padding: 1rem;
+
+  background: var(--color-surface);
+  color: var(--text-color);
+
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--button-bg);
+  border-radius: var(--button-radius);
+}
+
+.notice.error {
+  border-left-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.notice p {
+  margin: 0 0 var(--gap-sm);
+  font-size: 1rem;
+}
+
+.notice p:last-child {
+  margin-bottom: 0;
+}
+
+.notice a {
+  color: var(--button-bg);
+}
+
+p.notice[role="status"] {
+  border-left-color: var(--color-success);
+  font-size: 1rem;
+}
+
+/* Keyboard accessibility */
+
+:focus-visible {
+  outline: 2px solid var(--button-bg);
+  outline-offset: 3px;
+}
+
+.site-header a:focus-visible,
+button:focus-visible,
+.button:focus-visible {
+  outline-color: var(--text-color);
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1000;
+
+  padding: var(--button-padding);
+  background: var(--button-bg);
+  color: var(--button-text-color);
+
+  border-radius: var(--button-radius);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Footer */
+
+#root > footer {
+  margin-inline: var(--page-margin);
+  padding-block: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+#root > footer p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Match your original two-column project layout. */
+
+@media (min-width: 48rem) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
