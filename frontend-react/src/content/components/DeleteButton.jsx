@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
-import { contentApi } from "../../../api/api";
-import { ErrorNotice } from "../../../components";
+import { contentApi } from "../../api/api";
+import { ErrorNotice } from "../../components";
 
 export function DeleteButton({ config, item }) {
   const navigate = useNavigate();

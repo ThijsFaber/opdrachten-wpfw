@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { authApi } from "./api";
+import { authApi } from "../api/api";
 import { AuthContext } from "./auth";
 
 export default function AuthProvider({ children }) {

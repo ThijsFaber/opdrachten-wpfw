@@ -4,9 +4,9 @@ import {
   useParams,
 } from "react-router";
 
-import { contentApi } from "../../../api/api";
-import { useResource } from "../../../hooks/useResource";
-import { RequestState } from "../../../components";
+import { contentApi } from "../../api/api";
+import { useResource } from "../../hooks/useResource";
+import { RequestState } from "../../components";
 
 import { contentTypes } from "../content";
 import { ContentForm } from "../components/ContentForm";

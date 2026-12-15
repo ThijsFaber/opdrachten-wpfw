@@ -1,3 +1,3 @@
 export { ContentList } from "./ContentList";
-export { ContentDetail } from "./ContentDetail";
+export { ContentDetail } from "./ContentDetails";
 export { ContentEditor } from "./ContentEditor";

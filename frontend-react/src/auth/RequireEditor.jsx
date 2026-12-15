@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { useAuth } from "./auth/auth";
+import { useAuth } from "./auth";
 
 export default function RequireEditor({ children }) {
   const {

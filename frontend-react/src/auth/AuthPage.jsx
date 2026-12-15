@@ -5,13 +5,13 @@ import {
   useNavigate,
 } from "react-router";
 
-import { authApi } from "./api/api";
-import { useAuth } from "./auth/auth";
-import { ErrorNotice, FormFields } from "./components";
+import { authApi } from "../api/api";
+import { useAuth } from "./auth";
+import { ErrorNotice, FormFields } from "../components";
 import {
   focusFirstError,
   validateFields,
-} from "./validation";
+} from "../utils/validation";
 
 export default function AuthPage({ mode }) {
   const registering = mode === "register";

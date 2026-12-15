@@ -10,8 +10,8 @@ import {
 } from "react-router";
 
 import { useAuth } from "./auth/auth";
-import AuthPage from "./AuthPage";
-import RequireEditor from "./RequireEditor";
+import AuthPage from "./auth/AuthPage";
+import RequireEditor from "./auth/RequireEditor";
 import { ErrorNotice } from "./components";
 
 import {

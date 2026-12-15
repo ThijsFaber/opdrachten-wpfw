@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { contentApi } from "./api";
+import { contentApi } from "../api/api";
 
 export function useResource(path) {
   const [version, setVersion] = useState(0);

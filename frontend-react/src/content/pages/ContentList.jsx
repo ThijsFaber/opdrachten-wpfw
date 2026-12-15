@@ -1,12 +1,12 @@
 import { Link } from "react-router";
 
-import { useAuth } from "../../../auth/auth";
-import { useResource } from "../../../hooks/useResource";
+import { useAuth } from "../../auth/auth";
+import { useResource } from "../../hooks/useResource";
 
 import {
   FlashMessage,
   RequestState,
-} from "../../../components";
+} from "../../components";
 
 import { contentTypes } from "../content";
 import { ContentInfo } from "../components/ContentInfo";

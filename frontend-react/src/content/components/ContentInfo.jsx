@@ -1,5 +1,5 @@
-import { safeHttpUrl } from "../../../utils/validation";
-import { formatDate } from "../../../utils/formatDate";
+import { safeHttpUrl } from "../../utils/validation";
+import { formatDate } from "../../utils/formateDate";
 
 export function ContentInfo({ config, item, compact = false }) {
   return (

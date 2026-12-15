@@ -3,12 +3,12 @@ import { useState } from "react";
 import {
   ErrorNotice,
   FormFields,
-} from "../../../components";
+} from "../../components";
 
 import {
   focusFirstError,
   validateFields,
-} from "../../../utils/validation";
+} from "../../utils/validation";
 
 export function ContentForm({ config, initial, onSave }) {
   const [values, setValues] = useState(() =>
